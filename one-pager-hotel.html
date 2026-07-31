@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Plus: the one-page field report, hotel edition</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts/report-fonts.css">
+<style>
+  :root {
+    --paper: oklch(0.985 0 0);
+    --rule: oklch(0.8 0 0);
+    --ink: oklch(0.17 0.005 270);
+    --body-c: oklch(0.3 0.005 270);
+    --faint: oklch(0.44 0.005 270);
+    --amber-ink: oklch(0.5 0.11 70);
+    --amber-wash: oklch(0.965 0.025 85);
+    --sans: "Archivo", system-ui, sans-serif;
+    --mono: "Spline Sans Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  @page { size: letter; margin: 0; }
+  html, body { background: var(--paper); }
+  body {
+    width: 8.5in; min-height: 11in; margin: 0 auto; padding: 0.44in 0.58in 0.32in;
+    font-family: var(--sans); font-size: 9.6pt; line-height: 1.44; color: var(--body-c);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header img { width: 92px; filter: invert(1) hue-rotate(180deg); }
+  .doc-id { font-family: var(--mono); font-size: 7.2pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  h1 { margin-top: 0.17in; font-weight: 840; font-stretch: 122%; font-size: 25pt; line-height: 0.98; letter-spacing: -0.015em; color: var(--ink); }
+  .promise { margin-top: 7pt; font-size: 10.5pt; line-height: 1.43; color: var(--body-c); max-width: 7.1in; }
+  .promise strong { color: var(--ink); font-weight: 620; }
+  .bar { border: 0; border-top: 2px solid var(--ink); margin: 0.14in 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.32in; }
+  h2 { font-family: var(--mono); font-weight: 600; font-size: 7.4pt; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 3.5pt; margin-bottom: 6.5pt; }
+  section + section { margin-top: 0.14in; }
+  .kit { list-style: none; padding: 0; }
+  .kit li { display: grid; grid-template-columns: 0.78in 1fr; gap: 8pt; padding: 3.5pt 0; border-bottom: 0.75pt solid var(--rule); align-items: baseline; }
+  .kit li:first-child { border-top: 0.75pt solid var(--rule); }
+  .kit .f { font-family: var(--mono); font-weight: 600; font-size: 10pt; color: var(--amber-ink); }
+  .kit .w b { display: block; color: var(--ink); font-weight: 620; font-size: 9.2pt; }
+  .kit .w em { display: block; font-style: normal; font-family: var(--mono); font-size: 7pt; letter-spacing: 0.03em; text-transform: uppercase; color: var(--faint); margin-bottom: 0; }
+  .kit .w span { font-size: 8.4pt; line-height: 1.38; color: var(--body-c); }
+  .readout { margin-top: 5pt; font-family: var(--mono); font-weight: 560; font-size: 27pt; line-height: 1; color: var(--amber-ink); letter-spacing: -0.02em; }
+  .readout-cap { margin-top: 3.5pt; font-size: 8.8pt; line-height: 1.38; color: var(--body-c); }
+  .readout-cap b { color: var(--ink); }
+  .rec { list-style: none; padding: 0; }
+  .rec li { display: grid; grid-template-columns: 0.68in 1fr; gap: 8pt; padding: 4pt 0; border-bottom: 0.75pt solid var(--rule); align-items: baseline; }
+  .rec li:first-child { border-top: 0.75pt solid var(--rule); }
+  .rec .f { font-family: var(--mono); font-weight: 600; font-size: 9.8pt; color: var(--amber-ink); }
+  .rec .w b { color: var(--ink); font-weight: 620; font-size: 9pt; }
+  .rec .w span { display: block; font-size: 7.9pt; color: var(--faint); }
+  .honesty { margin-top: 6pt; font-size: 8.2pt; line-height: 1.43; color: var(--faint); }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 4.5pt 0 4.5pt 22pt; font-size: 9pt; }
+  .steps li::before { content: "0" counter(s); position: absolute; left: 0; top: 5pt; font-family: var(--mono); font-weight: 600; font-size: 9.4pt; color: var(--ink); }
+  .steps b { color: var(--ink); font-weight: 620; }
+  .floor { margin-top: 7pt; border: 1.5pt solid var(--amber-ink); outline: 0.75pt solid var(--amber-ink); outline-offset: 2.5pt; background: var(--amber-wash); padding: 7pt 9pt; }
+  .floor h3 { font-family: var(--mono); font-weight: 600; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-ink); }
+  .floor p { margin-top: 2.5pt; color: var(--ink); font-weight: 560; font-size: 9.6pt; line-height: 1.34; }
+  .reassure { margin-top: 7pt; font-size: 8.6pt; color: var(--body-c); }
+  .reassure b { color: var(--ink); font-weight: 620; }
+  footer { margin-top: 0.15in; border-top: 2px solid var(--ink); padding-top: 9pt; display: grid; grid-template-columns: 1fr auto; gap: 0.3in; align-items: start; }
+  .contact { font-size: 9.6pt; }
+  .contact b { color: var(--ink); font-weight: 680; font-stretch: 110%; }
+  .contact .mono { font-family: var(--mono); font-size: 8.4pt; color: var(--body-c); }
+  .legal { margin-top: 5pt; font-size: 6.4pt; line-height: 1.4; color: var(--faint); max-width: 5.5in; }
+  .qr { text-align: center; }
+  .qr img { width: 0.95in; height: 0.95in; }
+  .qr p { font-family: var(--mono); font-size: 7pt; letter-spacing: 0.06em; color: var(--body-c); margin-top: 3pt; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="assets/img/energy-plus-logo.png" alt="Energy Plus">
+    <p class="doc-id">Field report &middot; Hotel edition &middot; One page</p>
+  </header>
+
+  <h1>Independent energy professionals. Your side of the table.</h1>
+  <p class="promise">Energy Plus is not an equipment vendor. <strong>We are your independent energy solutions partner.</strong> We diagnose the property, negotiate the best return across more than four dozen technologies, and install nothing until the savings are proven on your own equipment.&sup2; A hotel never closes, so its heating and cooling runs all year and is usually the largest thing on the electric bill. That is where we start.</p>
+
+  <hr class="bar">
+
+  <div class="cols">
+    <div>
+      <section>
+        <h2>Running now in hotels and commercial buildings</h2>
+        <ul class="kit">
+          <li><span class="f">15&ndash;30%</span><span class="w"><em>Most deployed &middot; rooftops, splits, PTACs</em><b>The HVAC optimizer</b><span>Your compressor keeps running after the coils have stopped cooling, which is time you pay for and get nothing back. The optimizer shuts it off then, and the fan keeps delivering the cold you already bought.&sup1;</span></span></li>
+          <li><span class="f">up to 36%</span><span class="w"><em>Fits aging units of any type &middot; one-time</em><b>The coil treatment</b><span>Over the years, compressor oil bakes onto the inside of the coil and blocks heat from passing through. One treatment lifts it off, and what it brings back lasts the life of the system.&sup1;</span></span></li>
+          <li><span class="f">30&ndash;50%</span><span class="w"><em>Fits inverter-type systems</em><b>Solar thermal</b><span>Not a solar panel. It captures the sun&rsquo;s heat directly and puts it to work for the compressor, so the same cooling takes less electricity.&sup1;</span></span></li>
+          <li><span class="f">up to 18&deg;</span><span class="w"><em>Fits sun-hit roofs in cooling climates</em><b>The thermal barrier</b><span>Applied to the roof, it stops heat before it ever gets into the building, so your HVAC has less to fight every hour the sun is up.&sup1;</span></span></li>
+        </ul>
+        <p class="readout">20&ndash;55%</p>
+        <p class="readout-cap"><b>off the heating-and-cooling portion of your bill.&sup1;</b> That is the floor of the range, not the peak. <b>No hotel needs all four of these.</b> Most properties get two, sometimes three. The diagnosis decides which ones fit your equipment, and models them together rather than adding ranges up.</p>
+        <p class="reassure"><b>Nothing about your operation changes.</b> About an afternoon per unit, no rooms come offline, and your incumbent HVAC contractor stays.</p>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>Measured at hotels&sup1;&nbsp;&#8308;</h2>
+        <ul class="rec">
+          <li><span class="f">20%</span><span class="w"><b>Vitz Hotel</b><span>HVAC optimizer &middot; 3.0-ton field test</span></span></li>
+          <li><span class="f">12&ndash;27%</span><span class="w"><b>Sheraton Jumeirah &middot; Flora Grand</b><span>HVAC optimizer &middot; UAE 14-institution program</span></span></li>
+          <li><span class="f">13.5%</span><span class="w"><b>Hilton Garden Inn, Marietta, GA</b><span>Panel power conditioning, a later-phase fix &middot; ABRAXAS, 12-month study</span></span></li>
+          <li><span class="f">14%</span><span class="w"><b>Caribe Resort, Orange Beach, AL</b><span>Panel power conditioning &middot; facilities-director measured</span></span></li>
+          <li><span class="f">8.59%</span><span class="w"><b>Las Vegas Hotel &amp; Casino</b><span>Panel power conditioning &middot; independent panel metering</span></span></li>
+        </ul>
+        <p class="honesty">Every figure above was measured at that hotel, running that one technology, under its own conditions. These are results of the technologies we deploy rather than Energy Plus contracts, and no single hotel above ran all four. That is why we prove your number on your own building.&sup1;&nbsp;&#8308;</p>
+      </section>
+      <section>
+        <h2>Getting to your number</h2>
+        <ol class="steps">
+          <li><b>Send your last 12 months of full bills, plus your HVAC nameplate information.</b> We can get the nameplate details from your insurance provider or your maintenance company, or your staff can text us photos. No site visit.&sup2;</li>
+          <li><b>We prove the number on your own building.</b> Seven days of metering before the work and seven days after, unit by unit, witnessed by anyone you choose.&sup3;</li>
+          <li><b>You decide.</b> Keep what pays for itself, or walk away owing nothing.&sup2;</li>
+        </ol>
+        <div class="floor">
+          <h3>The Floor</h3>
+          <p>If we can&rsquo;t prove the savings, nothing is installed.&sup2;</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="contact">
+      <b>The next step is 15 minutes.</b> Book the fit call or text Dan directly.<br>
+      <span class="mono">dan@yourenergyplus.com &middot; (864) 777-0688 &middot; bit.ly/4gKVmnM</span>
+      <p class="legal">1. All savings and performance figures, including the 20&ndash;55% range and the per-technology ranges, are illustrative estimates or results measured at the named facilities under their own conditions; they are not predictions or guarantees of your results. 2. Program terms and guarantee statements describe the diagnosis and pilot phase for qualifying properties and are governed by written agreement. 3. Independent measurement and verification, including IPMVP Option C and ASHRAE Guideline 14, available on qualifying projects. 4. Named hotels and organizations refer to evaluations of the underlying technologies we deploy, not to Energy Plus, and imply no endorsement. Full disclosures via the code at right. &copy; 2026 Energy Plus, Independent Energy Solutions Partner.</p>
+    </div>
+    <div class="qr">
+      <img src="assets/img/qr-fit-call.svg" alt="QR code linking to the Energy Plus site">
+      <p>SCAN FOR THE FULL REPORT</p>
+    </div>
+  </footer>
+</body>
+</html>
