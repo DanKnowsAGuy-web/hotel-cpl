@@ -766,3 +766,8 @@ html.reveal-on img.js-reveal {
 .sms__desk { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.6rem; }
 .sms__qr { width: 132px; height: 132px; flex: none; background: #fff; border-radius: 6px; padding: 6px; }
 .person__creed { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--amber); margin: 0.15rem 0 0.45rem; }
+/* team surfaced as a visible block on the dark close (replaces the old collapsed gate--dark) */
+.team-block { margin-top: clamp(2rem, 4vw, 3rem); color: var(--panel-body); }
+.team-block__h { font-size: var(--step-1); color: var(--panel-ink); margin-bottom: clamp(1rem, 2.5vw, 1.6rem); }
+.team-block h3 { color: var(--panel-ink); }
+.team-block .person__role { color: var(--amber); }
