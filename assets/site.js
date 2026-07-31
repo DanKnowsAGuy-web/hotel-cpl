@@ -127,10 +127,19 @@
         return;
       }
       const scope = btn.closest("section, .hero__in, .close__in");
-      const panel = scope && scope.querySelector(".sms");
-      if (!panel) return;
+      let panel = scope && scope.querySelector(".sms");
+      let toggle = scope && scope.querySelector(".js-sms-toggle");
+      if (!panel) {
+        // header / global button: no local panel, so reveal the hero contact and scroll to it
+        const hero = document.querySelector(".hero");
+        panel = hero && hero.querySelector(".sms");
+        toggle = hero && hero.querySelector(".js-sms-toggle");
+        if (hero) hero.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (panel) panel.classList.add("is-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        return;
+      }
       const open = panel.classList.toggle("is-open");
-      const toggle = scope.querySelector(".js-sms-toggle");
       if (toggle) toggle.setAttribute("aria-expanded", String(open));
     });
   });
